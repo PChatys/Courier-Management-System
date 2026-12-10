@@ -11,57 +11,66 @@ Webowy system do zarządzania obsługą firmy kurierskiej, stworzony w technolog
 Aplikacja podzielona jest na cztery główne moduły zarządzania:
 
 1. **👥 Klienci (`Pages/Clients`)**
-   * Przeglądanie listy klientów wraz z liczbą nadanych przesyłek oraz wyszukiwaniem
-   * Dodawanie, edycja i usuwanie danych klientów (dane adresowe i kontaktowe)
-   * Podgląd historii przesyłek powiązanych z wybranym klientem
+  - Przeglądanie listy klientów wraz z liczbą nadanych przesyłek oraz wyszukiwaniem
+  - Dodawanie, edycja i usuwanie danych klientów (dane adresowe i kontaktowe)
+  - Podgląd historii przesyłek powiązanych z wybranym klientem
 2. **🚚 Kurierzy (`Pages/Delivery`)**
-   * Zarządzanie bazą zatrudnionych kurierów (dodawanie, edycja, usuwanie, wyszukiwanie)
-   * Podgląd liczby oraz szczegółów **aktualnych zleceń** i **wszystkich zleceń** przypisanych do danego kuriera
+  - Zarządzanie bazą zatrudnionych kurierów (dodawanie, edycja, usuwanie, wyszukiwanie)
+  - Podgląd liczby oraz szczegółów **aktualnych zleceń** i **wszystkich zleceń** przypisanych do danego kuriera
 3. **📦 Przesyłki (`Pages/Box`)**
-   * Rejestracja nowych przesyłek (nadawca, odbiorca, waga, wymiary, cena, adres dostawy)
-   * Szybka zmiana statusu przesyłki bezpośrednio z tabeli (*Dostawa*, *W doręczeniu*, *Dostarczono*) wraz z automatycznym uzupełnianiem daty dostarczenia
-   * Edycja, usuwanie oraz wyszukiwanie paczek
+  - Rejestracja nowych przesyłek (nadawca, odbiorca, waga, wymiary, cena, adres dostawy)
+  - Szybka zmiana statusu przesyłki bezpośrednio z tabeli (*Dostawa*, *W doręczeniu*, *Dostarczono*) wraz z automatycznym uzupełnianiem daty dostarczenia
+  - Edycja, usuwanie oraz wyszukiwanie paczek
 4. **📋 Zlecenia (`Pages/Orders`)**
-   * Przypisywanie przesyłek do konkretnych kurierów
-   * Wyszukiwanie oraz sortowanie zleceń
-   * Możliwość edycji zlecenia, cofnięcia jego realizacji lub usunięcia
+  - Przypisywanie przesyłek do konkretnych kurierów
+  - Wyszukiwanie oraz sortowanie zleceń
+  - Możliwość edycji zlecenia, cofnięcia jego realizacji lub usunięcia
 
 ---
 
 ## 🛠️ Technologie i architektura
 
-* **Język:** C#
-* **Framework:** ASP.NET Core Razor Pages (.NET 8.0 / pierwotnie .NET 5.0)
-* **Baza danych:** Microsoft SQL Server (T-SQL)
-* **Dostęp do danych:** ADO.NET (`System.Data.SqlClient` – bezpośrednia obsługa `SqlConnection`, `SqlCommand`, `SqlDataReader`, zwalnianie zasobów przez bloki `using`)
-* **Bezpieczeństwo:** Zapytania parametryzowane (`SqlParameter`) ograniczające podatność na ataki SQL Injection
-* **Frontend:** HTML5, CSS3, Bootstrap, jQuery
+- **Język:** C#
+- **Framework:** ASP.NET Core Razor Pages (.NET 8.0 / pierwotnie .NET 5.0)
+- **Baza danych:** Microsoft SQL Server (T-SQL)
+- **Dostęp do danych:** ADO.NET (`System.Data.SqlClient` – bezpośrednia obsługa `SqlConnection`, `SqlCommand`, `SqlDataReader`, zwalnianie zasobów przez bloki `using`)
+- **Bezpieczeństwo:** Zapytania parametryzowane (`SqlParameter`) ograniczające podatność na ataki SQL Injection
+- **Frontend:** HTML5, CSS3, Bootstrap, jQuery
 
 ---
 
-## 📸 Podgląd aplikacji (Zrzuty ekranu)
+## 📸 Zrzuty ekranu aplikacji
 
-| Schemat bazy danych (ERD) | Moduł Klienci (`Pages/Clients`) |
-| :--- | :--- |
-| Relacje pomiędzy tabelami `Klienci`, `Przesylki`, `Zlecenia` oraz `Kurierzy` | Lista klientów, wyszukiwarka oraz podgląd powiązanych przesyłek |
-| <img width="100%" alt="Schemat ERD" src="https://github.com/user-attachments/assets/b1a830a6-eada-4a0c-9fd5-b4e79decc845" /> | <img width="100%" alt="Moduł Klienci" src="https://github.com/user-attachments/assets/f6a9a3cc-984b-4ace-a316-0b9cabc02ad1" /> |
+### Moduł Klienci (`Pages/Clients`)
+Lista klientów, wyszukiwarka oraz podgląd powiązanych przesyłek:
 
-| Moduł Kurierzy (`Pages/Delivery`) | Moduł Przesyłki (`Pages/Box`) |
-| :--- | :--- |
-| Lista kurierów oraz podgląd aktualnych i wszystkich zleceń | Rejestracja paczek oraz szybka zmiana statusu doręczenia |
-| <img width="100%" alt="Moduł Kurierzy" src="https://github.com/user-attachments/assets/0725489a-a082-4e1b-9c58-fe4846cdc616" /> | <img width="100%" alt="Moduł Przesyłki" src="https://github.com/user-attachments/assets/7c3dc980-5bca-4f6e-91a9-e76518b292a3" /> |
+<img alt="Moduł Klienci" src="https://github.com/user-attachments/assets/f6a9a3cc-984b-4ace-a316-0b9cabc02ad1" />
 
-| Moduł Zlecenia (`Pages/Orders`) | |
-| :--- | :--- |
-| Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie | |
-| <img width="100%" alt="Moduł Zlecenia" src="<img width="1639" height="555" alt="6f1d7a59-5d9c-45a4-a296-c4caac107c33" src="https://github.com/user-attachments/assets/37dcbe60-ebee-4b84-80f2-04dba9d97eae" />
-" /> | |
+### Moduł Kurierzy (`Pages/Delivery`)
+Lista kurierów oraz podgląd aktualnych i wszystkich zleceń:
+
+<img alt="Moduł Kurierzy" src="https://github.com/user-attachments/assets/0725489a-a082-4e1b-9c58-fe4846cdc616" />
+
+### Moduł Przesyłki (`Pages/Box`)
+Rejestracja paczek oraz szybka zmiana statusu doręczenia:
+
+<img alt="Moduł Przesyłki" src="https://github.com/user-attachments/assets/7c3dc980-5bca-4f6e-91a9-e76518b292a3" />
+
+### Moduł Zlecenia (`Pages/Orders`)
+Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie:
+
+<img alt="Moduł Zlecenia" src="https://github.com/user-attachments/assets/37dcbe60-ebee-4b84-80f2-04dba9d97eae" />
 
 ---
 
 ## 🗄️ Struktura bazy danych
 
 Baza danych składa się z **4 powiązanych tabel**: `Klienci`, `Kurierzy`, `Przesylki` oraz `Zlecenia`.
+
+### Diagram relacji (ERD)
+Schemat relacji pomiędzy tabelami `Klienci`, `Przesylki`, `Zlecenia` oraz `Kurierzy`:
+
+<img alt="Schemat ERD" src="https://github.com/user-attachments/assets/b1a830a6-eada-4a0c-9fd5-b4e79decc845" />
 
 ### Opis tabel i kolumn
 
@@ -169,4 +178,27 @@ CREATE TABLE Zlecenia (
     ID_Przesylki INT NOT NULL,
     ID_Kuriera INT NOT NULL,
     CONSTRAINT FK_Zlecenia_Przesylki FOREIGN KEY (ID_Przesylki) REFERENCES Przesylki(ID_Przesylki),
-    CONSTRAINT FK_Zlecenia_Kurierzy FOREIGN KEY (ID_Kuriera) REFERENCES Kurierzy(ID_Kur
+    CONSTRAINT FK_Zlecenia_Kurierzy FOREIGN KEY (ID_Kuriera) REFERENCES Kurierzy(ID_Kuriera)
+);
+```
+
+---
+
+## 📈 Możliwe kierunki rozwoju
+
+- Przeniesienie *Connection String* do pliku konfiguracyjnego `appsettings.json` i wstrzykiwanie go przez `IConfiguration`
+- Wydzielenie zapytań bazodanowych z klas `PageModel` do dedykowanej warstwy dostępu do danych (wzorzec **Repository**)
+- Zastosowanie operacji asynchronicznych (`async/await` – `OpenAsync()`, `ExecuteReaderAsync()`)
+- Wdrożenie uwierzytelniania i autoryzacji użytkowników z podziałem na role (Administrator, Kurier)
+
+---
+
+## ⚙️ Jak uruchomić projekt lokalnie
+
+1. Sklonuj repozytorium:
+   ```bash
+   git clone [https://github.com/PChatys/Courier-Management-System.git](https://github.com/PChatys/Courier-Management-System.git)
+   ```
+2. Utwórz bazę danych w **SQL Server Management Studio (SSMS)** lub **Visual Studio (SQL Server Object Explorer)**, uruchamiając powyższy skrypt SQL.
+3. Skonfiguruj *Connection String* do swojej lokalnej instancji SQL Server w plikach projektu (w katalogu `Pages/` lub w `appsettings.json`).
+4. Otwórz plik `Aplikacja_Firmy_Kurierskiej.sln` w **Visual Studio 2022** i uruchom aplikację przyciskiem **IIS Express** (`F5`).
