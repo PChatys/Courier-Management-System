@@ -1,134 +1,134 @@
-# 📦 Aplikacja Firmy Kurierskiej
+# 📦 Courier Management System
 
-Webowy system do zarządzania obsługą firmy kurierskiej, stworzony w technologii **ASP.NET Core Razor Pages (C#)** z wykorzystaniem relacyjnej bazy danych **Microsoft SQL Server**.
+A web-based system for managing courier company operations, built with **ASP.NET Core Razor Pages (C#)** and a relational **Microsoft SQL Server** database.
 
-> **O projekcie:** Jest to moja **druga aplikacja bazodanowa stworzona na studiach inżynierskich** w języku C#, zrealizowana w ramach nauki projektowania aplikacji webowych oraz pracy z relacyjnymi bazami danych (operacje CRUD, relacje między tabelami, wielotabelowe złączenia `INNER JOIN`, filtrowanie, sortowanie rekordów oraz parametryzacja zapytań chroniąca przed SQL Injection).
-
----
-
-## 🚀 Funkcjonalności systemu
-
-Aplikacja podzielona jest na cztery główne moduły zarządzania:
-
-1. **👥 Klienci (`Pages/Clients`)**
-  - Przeglądanie listy klientów wraz z liczbą nadanych przesyłek oraz wyszukiwaniem
-  - Dodawanie, edycja i usuwanie danych klientów (dane adresowe i kontaktowe)
-  - Podgląd historii przesyłek powiązanych z wybranym klientem
-2. **🚚 Kurierzy (`Pages/Delivery`)**
-  - Zarządzanie bazą zatrudnionych kurierów (dodawanie, edycja, usuwanie, wyszukiwanie)
-  - Podgląd liczby oraz szczegółów **aktualnych zleceń** i **wszystkich zleceń** przypisanych do danego kuriera
-3. **📦 Przesyłki (`Pages/Box`)**
-  - Rejestracja nowych przesyłek (nadawca, odbiorca, waga, wymiary, cena, adres dostawy)
-  - Szybka zmiana statusu przesyłki bezpośrednio z tabeli (*Dostawa*, *W doręczeniu*, *Dostarczono*) wraz z automatycznym uzupełnianiem daty dostarczenia
-  - Edycja, usuwanie oraz wyszukiwanie paczek
-4. **📋 Zlecenia (`Pages/Orders`)**
-  - Przypisywanie przesyłek do konkretnych kurierów
-  - Wyszukiwanie oraz sortowanie zleceń
-  - Możliwość edycji zlecenia, cofnięcia jego realizacji lub usunięcia
+> **About the project:** This is my **second database-driven application developed during my engineering studies** in C#, created to practice web application architecture and relational database management (CRUD operations, table relationships, multi-table `INNER JOIN` queries, filtering, sorting, and query parameterization to prevent SQL Injection).
 
 ---
 
-## 🛠️ Technologie i architektura
+## 🚀 System Features
 
-- **Język:** C#
-- **Framework:** ASP.NET Core Razor Pages (.NET 8.0 / pierwotnie .NET 5.0)
-- **Baza danych:** Microsoft SQL Server (T-SQL)
-- **Dostęp do danych:** ADO.NET (`System.Data.SqlClient` – bezpośrednia obsługa `SqlConnection`, `SqlCommand`, `SqlDataReader`, zwalnianie zasobów przez bloki `using`)
-- **Bezpieczeństwo:** Zapytania parametryzowane (`SqlParameter`) ograniczające podatność na ataki SQL Injection
+The application is divided into four core management modules:
+
+1. **👥 Clients (`Pages/Clients`)**
+   - Browse the list of clients along with the total number of sent parcels and search functionality
+   - Add, edit, and delete client records (address and contact details)
+   - View the shipment history associated with a selected client
+2. **🚚 Couriers (`Pages/Delivery`)**
+   - Manage employed couriers (add, edit, delete, and search records)
+   - View the count and details of **active orders** and **all orders** assigned to a specific courier
+3. **📦 Parcels (`Pages/Box`)**
+   - Register new parcels (sender, recipient, weight, dimensions, price, and delivery address)
+   - Quickly update parcel status directly from the table (*Delivery*, *Out for Delivery*, *Delivered*) with automatic delivery date assignment
+   - Edit, delete, and search parcels
+4. **📋 Orders (`Pages/Orders`)**
+   - Assign registered parcels to specific couriers
+   - Search and sort orders
+   - Edit an order, revert its completion status, or delete it
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Language:** C#
+- **Framework:** ASP.NET Core Razor Pages (.NET 8.0 / originally .NET 5.0)
+- **Database:** Microsoft SQL Server (T-SQL)
+- **Data Access:** ADO.NET (`System.Data.SqlClient` – direct handling of `SqlConnection`, `SqlCommand`, and `SqlDataReader`, with deterministic resource disposal via `using` blocks)
+- **Security:** Parameterized queries (`SqlParameter`) mitigating SQL Injection vulnerabilities
 - **Frontend:** HTML5, CSS3, Bootstrap, jQuery
 
 ---
 
-## 📸 Zrzuty ekranu aplikacji
+## 📸 Application Screenshots
 
-### Moduł Klienci (`Pages/Clients`)
-Lista klientów, wyszukiwarka oraz podgląd powiązanych przesyłek:
+### Clients Module (`Pages/Clients`)
+Client list, search bar, and preview of associated shipments:
 
-<img alt="Moduł Klienci" src="https://github.com/user-attachments/assets/f6a9a3cc-984b-4ace-a316-0b9cabc02ad1" />
+<img alt="Clients Module" src="https://github.com/user-attachments/assets/f6a9a3cc-984b-4ace-a316-0b9cabc02ad1" />
 
-### Moduł Kurierzy (`Pages/Delivery`)
-Lista kurierów oraz podgląd aktualnych i wszystkich zleceń:
+### Couriers Module (`Pages/Delivery`)
+Courier directory and overview of active and historical orders:
 
-<img alt="Moduł Kurierzy" src="https://github.com/user-attachments/assets/0725489a-a082-4e1b-9c58-fe4846cdc616" />
+<img alt="Couriers Module" src="https://github.com/user-attachments/assets/0725489a-a082-4e1b-9c58-fe4846cdc616" />
 
-### Moduł Przesyłki (`Pages/Box`)
-Rejestracja paczek oraz szybka zmiana statusu doręczenia:
+### Parcels Module (`Pages/Box`)
+Parcel registration and quick delivery status updates:
 
-<img alt="Moduł Przesyłki" src="https://github.com/user-attachments/assets/7c3dc980-5bca-4f6e-91a9-e76518b292a3" />
+<img alt="Parcels Module" src="https://github.com/user-attachments/assets/7c3dc980-5bca-4f6e-91a9-e76518b292a3" />
 
-### Moduł Zlecenia (`Pages/Orders`)
-Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie:
+### Orders Module (`Pages/Orders`)
+Assigning parcels to couriers, sorting, and filtering:
 
-<img alt="Moduł Zlecenia" src="https://github.com/user-attachments/assets/37dcbe60-ebee-4b84-80f2-04dba9d97eae" />
-
----
-
-## 🗄️ Struktura bazy danych
-
-Baza danych składa się z **4 powiązanych tabel**: `Klienci`, `Kurierzy`, `Przesylki` oraz `Zlecenia`.
-
-### Diagram relacji (ERD)
-Schemat relacji pomiędzy tabelami `Klienci`, `Przesylki`, `Zlecenia` oraz `Kurierzy`:
-
-<img alt="Schemat ERD" src="https://github.com/user-attachments/assets/b1a830a6-eada-4a0c-9fd5-b4e79decc845" />
-
-### Opis tabel i kolumn
-
-#### 1. Tabela `Klienci`
-Przechowuje dane nadawców oraz odbiorców przesyłek.
-
-| Kolumna | Typ danych | Klucz / Ograniczenia | Opis |
-| :--- | :--- | :--- | :--- |
-| `ID_Klienta` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unikalny identyfikator klienta |
-| `Imie` | `NVARCHAR(50)` | `NOT NULL` | Imię klienta |
-| `Nazwisko` | `NVARCHAR(50)` | `NOT NULL` | Nazwisko klienta |
-| `Adres` | `NVARCHAR(100)` | `NOT NULL` | Ulica i numer domu/mieszkania |
-| `Kod_Pocztowy` | `VARCHAR(10)` | `NOT NULL` | Kod pocztowy (np. `84-230`) |
-| `Miasto` | `NVARCHAR(50)` | `NOT NULL` | Miejscowość |
-| `Telefon` | `VARCHAR(15)` | `NOT NULL` | Numer telefonu kontaktowego |
-| `Email` | `NVARCHAR(100)` | `NULL` | Adres e-mail klienta |
-
-#### 2. Tabela `Kurierzy`
-Przechowuje dane zatrudnionych kurierów realizujących zlecenia.
-
-| Kolumna | Typ danych | Klucz / Ograniczenia | Opis |
-| :--- | :--- | :--- | :--- |
-| `ID_Kuriera` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unikalny identyfikator kuriera |
-| `Imie` | `NVARCHAR(50)` | `NOT NULL` | Imię kuriera |
-| `Nazwisko` | `NVARCHAR(50)` | `NOT NULL` | Nazwisko kuriera |
-| `Telefon` | `VARCHAR(15)` | `NOT NULL` | Numer telefonu służbowego |
-| `Email` | `NVARCHAR(100)` | `NULL` | Adres e-mail kuriera |
-
-#### 3. Tabela `Przesylki`
-Przechowuje szczegółowe informacje o zarejestrowanych paczkach i ich statusie.
-
-| Kolumna | Typ danych | Klucz / Ograniczenia | Opis |
-| :--- | :--- | :--- | :--- |
-| `ID_Przesylki` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unikalny numer przesyłki |
-| `ID_nadawcy` | `INT` | `FOREIGN KEY -> Klienci(ID_Klienta)` | Identyfikator klienta nadającego paczkę |
-| `ID_Klienta` | `INT` | `FOREIGN KEY -> Klienci(ID_Klienta)` | Identyfikator klienta odbierającego paczkę |
-| `Data_nadania` | `DATE` | `NOT NULL` | Data nadania przesyłki |
-| `Data_dostarczenia` | `DATE` | `NULL` | Data doręczenia (uzupełniana po dostarczeniu) |
-| `Status` | `NVARCHAR(50)` | `NOT NULL` | Status paczki (np. `Nadano`, `W doręczeniu`, `Dostarczono`) |
-| `Waga` | `DECIMAL(10,2)` | `NOT NULL` | Waga paczki w kilogramach |
-| `Wymiary` | `VARCHAR(30)` | `NOT NULL` | Wymiary paczki (np. `30x45x50`) |
-| `Adres_odbiorcy` | `NVARCHAR(100)` | `NOT NULL` | Docelowy adres doręczenia |
-| `Kod_pocztowy` | `VARCHAR(10)` | `NOT NULL` | Kod pocztowy odbiorcy |
-| `Miasto_odbiorcy` | `NVARCHAR(50)` | `NOT NULL` | Miasto docelowe |
-| `Cena` | `DECIMAL(10,2)` | `NOT NULL` | Koszt nadania przesyłki |
-
-#### 4. Tabela `Zlecenia`
-Łączy zarejestrowane przesyłki z kurierami odpowiedzialnymi za ich doręczenie.
-
-| Kolumna | Typ danych | Klucz / Ograniczenia | Opis |
-| :--- | :--- | :--- | :--- |
-| `ID_Zlecenia` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unikalny numer zlecenia |
-| `ID_Przesylki` | `INT` | `FOREIGN KEY -> Przesylki(ID_Przesylki)` | Przypisana przesyłka |
-| `ID_Kuriera` | `INT` | `FOREIGN KEY -> Kurierzy(ID_Kuriera)` | Kurier realizujący zlecenie |
+<img alt="Orders Module" src="https://github.com/user-attachments/assets/37dcbe60-ebee-4b84-80f2-04dba9d97eae" />
 
 ---
 
-### Skrypt SQL tworzący strukturę bazy (T-SQL)
+## 🗄️ Database Structure
+
+The database consists of **4 relational tables**: `Klienci` (Clients), `Kurierzy` (Couriers), `Przesylki` (Parcels), and `Zlecenia` (Orders).
+
+### Entity-Relationship Diagram (ERD)
+Relationships between the `Klienci`, `Przesylki`, `Zlecenia`, and `Kurierzy` tables:
+
+<img alt="ERD Diagram" src="https://github.com/user-attachments/assets/b1a830a6-eada-4a0c-9fd5-b4e79decc845" />
+
+### Tables & Columns Overview
+
+#### 1. `Klienci` (Clients)
+Stores information about parcel senders and recipients.
+
+| Column | Data Type | Key / Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_Klienta` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unique client identifier |
+| `Imie` | `NVARCHAR(50)` | `NOT NULL` | Client's first name |
+| `Nazwisko` | `NVARCHAR(50)` | `NOT NULL` | Client's last name |
+| `Adres` | `NVARCHAR(100)` | `NOT NULL` | Street and building/apartment number |
+| `Kod_Pocztowy` | `VARCHAR(10)` | `NOT NULL` | Postal code (e.g., `84-230`) |
+| `Miasto` | `NVARCHAR(50)` | `NOT NULL` | City |
+| `Telefon` | `VARCHAR(15)` | `NOT NULL` | Contact phone number |
+| `Email` | `NVARCHAR(100)` | `NULL` | Client's email address |
+
+#### 2. `Kurierzy` (Couriers)
+Stores information about employed couriers handling deliveries.
+
+| Column | Data Type | Key / Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_Kuriera` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unique courier identifier |
+| `Imie` | `NVARCHAR(50)` | `NOT NULL` | Courier's first name |
+| `Nazwisko` | `NVARCHAR(50)` | `NOT NULL` | Courier's last name |
+| `Telefon` | `VARCHAR(15)` | `NOT NULL` | Work phone number |
+| `Email` | `NVARCHAR(100)` | `NULL` | Courier's email address |
+
+#### 3. `Przesylki` (Parcels)
+Stores detailed information about registered parcels and their delivery status.
+
+| Column | Data Type | Key / Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_Przesylki` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unique parcel tracking number |
+| `ID_nadawcy` | `INT` | `FOREIGN KEY -> Klienci(ID_Klienta)` | Identifier of the sending client |
+| `ID_Klienta` | `INT` | `FOREIGN KEY -> Klienci(ID_Klienta)` | Identifier of the receiving client |
+| `Data_nadania` | `DATE` | `NOT NULL` | Date the parcel was sent |
+| `Data_dostarczenia` | `DATE` | `NULL` | Delivery date (populated upon delivery) |
+| `Status` | `NVARCHAR(50)` | `NOT NULL` | Parcel status (e.g., `Nadano`, `W doręczeniu`, `Dostarczono`) |
+| `Waga` | `DECIMAL(10,2)` | `NOT NULL` | Parcel weight in kilograms |
+| `Wymiary` | `VARCHAR(30)` | `NOT NULL` | Parcel dimensions (e.g., `30x45x50`) |
+| `Adres_odbiorcy` | `NVARCHAR(100)` | `NOT NULL` | Destination delivery address |
+| `Kod_pocztowy` | `VARCHAR(10)` | `NOT NULL` | Recipient's postal code |
+| `Miasto_odbiorcy` | `NVARCHAR(50)` | `NOT NULL` | Destination city |
+| `Cena` | `DECIMAL(10,2)` | `NOT NULL` | Shipping cost |
+
+#### 4. `Zlecenia` (Orders)
+Links registered parcels with the couriers assigned to deliver them.
+
+| Column | Data Type | Key / Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_Zlecenia` | `INT` | `PRIMARY KEY IDENTITY(1,1)` | Unique order identifier |
+| `ID_Przesylki` | `INT` | `FOREIGN KEY -> Przesylki(ID_Przesylki)` | Assigned parcel |
+| `ID_Kuriera` | `INT` | `FOREIGN KEY -> Kurierzy(ID_Kuriera)` | Courier fulfilling the order |
+
+---
+
+### Database Creation Script (T-SQL)
 
 ```sql
 CREATE DATABASE FirmaKurierskaDB;
@@ -184,21 +184,21 @@ CREATE TABLE Zlecenia (
 
 ---
 
-## 📈 Możliwe kierunki rozwoju
+## 📈 Future Improvements
 
-- Przeniesienie *Connection String* do pliku konfiguracyjnego `appsettings.json` i wstrzykiwanie go przez `IConfiguration`
-- Wydzielenie zapytań bazodanowych z klas `PageModel` do dedykowanej warstwy dostępu do danych (wzorzec **Repository**)
-- Zastosowanie operacji asynchronicznych (`async/await` – `OpenAsync()`, `ExecuteReaderAsync()`)
-- Wdrożenie uwierzytelniania i autoryzacji użytkowników z podziałem na role (Administrator, Kurier)
+- Move the *Connection String* into `appsettings.json` and inject it via `IConfiguration`
+- Extract database queries from `PageModel` classes into a dedicated data access layer (**Repository Pattern**)
+- Implement asynchronous database operations (`async/await` – `OpenAsync()`, `ExecuteReaderAsync()`)
+- Add user authentication and role-based authorization (Administrator, Courier)
 
 ---
 
-## ⚙️ Jak uruchomić projekt lokalnie
+## ⚙️ Running the Project Locally
 
-1. Sklonuj repozytorium:
+1. Clone the repository:
    ```bash
    git clone [https://github.com/PChatys/Courier-Management-System.git](https://github.com/PChatys/Courier-Management-System.git)
    ```
-2. Utwórz bazę danych w **SQL Server Management Studio (SSMS)** lub **Visual Studio (SQL Server Object Explorer)**, uruchamiając powyższy skrypt SQL.
-3. Skonfiguruj *Connection String* do swojej lokalnej instancji SQL Server w plikach projektu (w katalogu `Pages/` lub w `appsettings.json`).
-4. Otwórz plik `Aplikacja_Firmy_Kurierskiej.sln` w **Visual Studio 2022** i uruchom aplikację przyciskiem **IIS Express** (`F5`).
+2. Create the database in **SQL Server Management Studio (SSMS)** or **Visual Studio (SQL Server Object Explorer)** by executing the T-SQL script above.
+3. Configure the *Connection String* for your local SQL Server instance in the project files (in the `Pages/` directory or `appsettings.json`).
+4. Open `Aplikacja_Firmy_Kurierskiej.sln` in **Visual Studio 2022** and run the application using **IIS Express** (`F5`).
