@@ -54,7 +54,8 @@ Aplikacja podzielona jest na cztery główne moduły zarządzania:
 | Moduł Zlecenia (`Pages/Orders`) | |
 | :--- | :--- |
 | Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie | |
-| <img width="100%" alt="Moduł Zlecenia" src="https://github.com/user-attachments/assets/959a9268-1e74-45a4-a296-c4caac107c33" /> | |
+| <img width="100%" alt="Moduł Zlecenia" src="<img width="1639" height="555" alt="6f1d7a59-5d9c-45a4-a296-c4caac107c33" src="https://github.com/user-attachments/assets/37dcbe60-ebee-4b84-80f2-04dba9d97eae" />
+" /> | |
 
 ---
 
