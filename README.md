@@ -43,11 +43,16 @@ Aplikacja podzielona jest na cztery główne moduły zarządzania[cite: 131, 132
 
 | Widok / Moduł | Zrzut ekranu |
 | :--- | :---: |
-| **Schemat bazy danych (ERD)**<br>Relacje pomiędzy tabelami `Klienci`, `Przesylki`, `Zlecenia` oraz `Kurierzy` | ![Diagram ERD](docs/erd.png) |
-| **Moduł Klienci (`Pages/Clients`)**<br>Lista klientów, wyszukiwarka oraz podgląd powiązanych przesyłek | ![Widok Klienci](docs/clients.png) |
-| **Moduł Kurierzy (`Pages/Delivery`)**<br>Lista kurierów oraz podgląd aktualnych i wszystkich zleceń | ![Widok Kurierzy](docs/delivery.png) |
-| **Moduł Przesyłki (`Pages/Box`)**<br>Rejestracja paczek oraz szybka zmiana statusu doręczenia | ![Widok Przesyłki](docs/box.png) |
-| **Moduł Zlecenia (`Pages/Orders`)**<br>Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie | ![Widok Zlecenia](docs/orders.png)[cite: 131, 132, 134, 135] |
+| **Schemat bazy danych (ERD)**<br>Relacje pomiędzy tabelami `Klienci`, `Przesylki`, `Zlecenia` oraz `Kurierzy` | <img width="1034" height="678" alt="1c48e0fa-3d10-4e07-8200-6a2bcf813d6b" src="https://github.com/user-attachments/assets/b1a830a6-eada-4a0c-9fd5-b4e79decc845" />
+ |
+| **Moduł Klienci (`Pages/Clients`)**<br>Lista klientów, wyszukiwarka oraz podgląd powiązanych przesyłek | <img width="1339" height="806" alt="559743b9-fd04-4be2-8a30-dd28b56e582d" src="https://github.com/user-attachments/assets/f6a9a3cc-984b-4ace-a316-0b9cabc02ad1" />
+ |
+| **Moduł Kurierzy (`Pages/Delivery`)**<br>Lista kurierów oraz podgląd aktualnych i wszystkich zleceń | <img width="1245" height="781" alt="223c785c-6c71-412c-9535-bb3dd47f7cdd" src="https://github.com/user-attachments/assets/0725489a-a082-4e1b-9c58-fe4846cdc616" />
+ |
+| **Moduł Przesyłki (`Pages/Box`)**<br>Rejestracja paczek oraz szybka zmiana statusu doręczenia | <img width="1692" height="671" alt="e1d60e80-3f1a-4513-8c49-d97d5f5016be" src="https://github.com/user-attachments/assets/7c3dc980-5bca-4f6e-91a9-e76518b292a3" />
+ |
+| **Moduł Zlecenia (`Pages/Orders`)**<br>Przypisywanie przesyłek do kurierów, sortowanie i filtrowanie | <img width="1639" height="555" alt="6f1d7a59-5d9c-45a4-a296-c4caac107c33" src="https://github.com/user-attachments/assets/959a9268-1e74-45a2-9e9d-d06059d60086" />
+ |
 
 ---
 
