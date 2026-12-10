@@ -1,0 +1,30 @@
+﻿@page
+
+@using System.Data.SqlClient;
+
+
+@{
+
+
+    try
+    {
+        string ID_przesyłki = Request.Query["ID_przesyłki"];
+        string connectionString = "Data Source=STUDENTPATRYK;Initial Catalog=FIRMA_KURIERSKA_DPD_DHL;Integrated Security=True";
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            connection.Open();
+            string SQL = "UPDATE Przesyłki SET Data_nadania= GETDATE() WHERE ID_przesyłki= @ID_przesyłki";
+            using (SqlCommand command = new SqlCommand(SQL, connection))
+            {
+                command.Parameters.AddWithValue("@ID_przesyłki", ID_przesyłki);
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+
+    }
+
+    Response.Redirect("/Box/Przesyłki");
+}

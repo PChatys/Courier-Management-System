@@ -1,0 +1,31 @@
+﻿@page
+
+@using System.Data.SqlClient;
+
+
+@{
+
+
+    try
+    {
+        string ID_zlecenia = Request.Query["ID_zlecenia"];
+        string connectionString = "Data Source=STUDENTPATRYK;Initial Catalog=FIRMA_KURIERSKA_DPD_DHL;Integrated Security=True";
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            connection.Open();
+            //string SQL = "DELETE FROM Zlecenia WHERE ID_zlecenia = @ID_zlecenia";
+            string SQL = "UPDATE Zlecenia SET ID_kuriera = NULL WHERE ID_zlecenia = @ID_zlecenia;";
+            using (SqlCommand command = new SqlCommand(SQL, connection))
+            {
+                command.Parameters.AddWithValue("@ID_zlecenia", ID_zlecenia);
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+
+    }
+
+    Response.Redirect("/Orders/Zlecenia");
+}

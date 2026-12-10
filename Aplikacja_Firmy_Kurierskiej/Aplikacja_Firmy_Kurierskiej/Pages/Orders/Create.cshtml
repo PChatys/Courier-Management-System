@@ -1,0 +1,70 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Orders.CreateModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+</style>
+<h1>Tworzenie Zlecenia</h1>
+<br />
+
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>@Model.errorMessage</strong>
+        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="X"></button>-->
+    </div>
+}
+<form method="post">
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Wybierz paczkę</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="ID_przesyłki">
+                <option value="">Wybierz przesyłkę</option>
+                @foreach (var przesyłki in Model.listpaczka)
+                {
+                    <option value="@przesyłki.ID_przesyłki">ID[@przesyłki.ID_przesyłki] Adres: @przesyłki.Adres_odbiorcy @przesyłki.Miasto_odbiorcy @przesyłki.Kod_pocztowy_odbiorcy [@przesyłki.Waga KG @przesyłki.Cena PLN]</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Wybierz kuriera</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="ID_kuriera">
+                <option value="">Wybierz kuriera</option>
+                @foreach (var kurier in Model.listKurierzy)
+                {
+                    <option value="@kurier.ID_kuriera">@kurier.Imię  @kurier.Nazwisko tel: @kurier.Telefon</option>
+                }
+            </select>
+        </div>
+    </div>
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class="row mb-3">
+            <div class="col-sm-9">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>@Model.successMessage</strong>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>-->
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    <div class="row mb-3"
+         <br/>
+         <div class="offset-sm-3 col-sm-1 d-grid">
+             <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+        <div class="col-sm-1 d-grid">
+            <a class="btn btn-outline-primary" href="/Orders/Zlecenia" role="button">Anuluj</a>
+        </div>
+    </div>
+</form>

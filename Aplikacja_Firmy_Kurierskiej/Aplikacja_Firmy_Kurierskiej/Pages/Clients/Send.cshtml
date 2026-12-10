@@ -1,0 +1,63 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Clients.SendModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+</style>
+<h1>Lista Paczek Klienta</h1>
+<br />
+<a class="btn btn-primary btn-sm" href='/Clients/Create'>Dodaj Klienta</a>
+<p>&nbsp;</p>
+
+<form method="get">
+    <div class="input-group" style="width: 30%;">
+        <input type="text" class="form-control " name="search" placeholder="Wyszukaj">
+        <div class="input-group-append">
+            <button type="submit" class="btn btn-primary">Szukaj</button>
+        </div>
+    </div>
+</form>
+<form method="post">
+    <input type="hidden" name="ID_klienta" value="@Model.klientinfo.ID_klienta" />
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Przesyłki</th>
+            <th>Data_nadania</th>
+            <th>Data_dostarczenia</th>
+            <th>Status</th>
+            <th>Waga</th>
+            <th>Wymiary</th>
+            <th>Adres</th>
+            <th>Kod_pocztowy</th>
+            <th>Miasto</th>
+            <th>Cena</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var paczkainfo in Model.przesyłkainfo)
+        {
+        <tr>
+            <td style="white-space: nowrap;">@paczkainfo.ID_przesyłki</td>
+            <td style="white-space: nowrap;">@paczkainfo.Data_nadania</td>
+            <td style="white-space: nowrap;">@paczkainfo.Data_dostarczenia</td>
+            <td style="white-space: nowrap;">@paczkainfo.Status</td>
+            <td style="white-space: nowrap;">@paczkainfo.Waga</td>
+            <td style="white-space: nowrap;">@paczkainfo.Wymiary</td>
+            <td style="white-space: nowrap;">@paczkainfo.Adres_odbiorcy</td>
+            <td style="white-space: nowrap;">@paczkainfo.Kod_pocztowy_odbiorcy</td>
+            <td style="white-space: nowrap;">@paczkainfo.Miasto_odbiorcy</td>
+            <td style="white-space: nowrap;">@paczkainfo.Cena</td>
+        </tr>
+        }
+    </tbody>
+
+
+
+</table>

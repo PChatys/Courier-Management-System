@@ -1,0 +1,77 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.KlienciModel
+@{
+
+}
+
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+
+<h1>Lista Klientów</h1>
+<br/>
+<a class="btn btn-primary btn-sm" href='/Clients/Create'>Dodaj Klienta</a>
+<p>&nbsp;</p>
+
+<form method="get">
+    <div class="input-group" style="width: 30%;">
+        <input type="text" class="form-control " name="search" placeholder="Wyszukaj">
+        <div class="input-group-append">
+            <button type="submit" class="btn btn-primary">Szukaj</button>
+        </div>
+    </div>
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th >ID_Klienta</th>
+            <th >Imię</th>
+            <th >Nazwisko</th>
+            <th >Adres</th>
+            <th >Kod_Pocztowy</th>
+            <th >Miasto</th>
+            <th >Telefon</th>
+            <th >Email</th>
+            <th >Liczba_przesyłek</th>
+            <th>Akcja</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var klient in Model.listKlienci)
+        {
+        <tr>
+            <td >@klient.ID_klienta</td>
+            <td >@klient.Imię</td>
+            <td >@klient.Nazwisko</td>
+            <td >@klient.Adres</td>
+            <td >@klient.Kod_pocztowy</td>
+            <td >@klient.Miasto</td>
+            <td >@klient.Telefon</td>
+            <td >@klient.E_mail</td>
+            <td >@klient.liczba_przesyłek</td>
+            <td>
+
+                <p style="white-space: nowrap;">
+                    <a class="btn btn-primary btn-sm" href='/Clients/Edit?ID_klienta=@klient.ID_klienta'>Edytuj</a>
+                    <a class="btn btn-primary btn-sm" href='/Clients/View_Send?ID_klienta=@klient.ID_klienta' style="background-color:gray;">Przesyłki Klienta</a>
+
+                    <a class="btn btn-primary btn-sm" href='/Clients/Delete?ID_klienta=@klient.ID_klienta' style="background-color:red;">Usuń</a>
+
+
+            </td>
+        </tr>
+        }
+    </tbody>
+
+
+
+</table>

@@ -1,0 +1,71 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Orders.EditModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+</style>
+<h1>Edytowanie dannych Zlecenia</h1>
+<br />
+
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>@Model.errorMessage</strong>
+        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="X"></button>-->
+    </div>
+}
+<form method="post">
+    <input type="hidden" name="ID_zlecenia" value="@Model.zlecenie.ID_zlecenia" />
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">ID_Przesyłki</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="ID_przesyłki" value="Id_przesyłki:[@Model.zlecenie.ID_przesyłki] Adres: @Model.zlecenie.Adres_odbiorcy  (@Model.zlecenie.Miasto_odbiorcy) @Model.zlecenie.Kod_pocztowy_odbiorcy " readonly />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Kurier</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="ID_kuriera" id="ID_kuriera">
+                <option value="">Wybierz kuriera</option>
+                @foreach (var kurier in Model.listKurierzy)
+                {
+                    <option value="@kurier.ID_kuriera">@kurier.Imię  @kurier.Nazwisko tel: @kurier.Telefon</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("ID_kuriera").value = "@Model.zlecenie.ID_kuriera";
+    </script>
+
+
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class="row mb-3">
+            <div class="col-sm-9">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>@Model.successMessage</strong>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>-->
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    <div class="row mb-3"
+         <br/>
+         <div class="offset-sm-3 col-sm-1 d-grid">
+             <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+        <div class="col-sm-1 d-grid">
+            <a class="btn btn-outline-primary" href="/Orders/Zlecenia" role="button">Anuluj</a>
+        </div>
+    </div>
+</form>

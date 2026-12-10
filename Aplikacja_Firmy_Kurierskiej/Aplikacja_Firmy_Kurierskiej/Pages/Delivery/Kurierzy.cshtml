@@ -1,0 +1,66 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.KurierzyModel
+@{
+}
+
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+<h1>Lista zatrudionych kurierów</h1>
+<br />
+<a class="btn btn-primary btn-sm" href='/Delivery/Create'>Dodaj Kuriera</a>
+<p>&nbsp;</p>
+<form method="get">
+    <div class="input-group" style="width: 30%;">
+        <input type="text" class="form-control " name="search" placeholder="Wyszukaj">
+        <div class="input-group-append">
+            <button type="submit" class="btn btn-primary">Szukaj</button>
+        </div>
+    </div>
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Kuriera</th>
+            <th>Imię</th>
+            <th>Nazwisko</th>
+            <th>Telefon</th>
+            <th>Email</th>
+            <th>Aktualne_zlecenia</th>
+            <th>Wszystkie_zlecenia</th>
+            <th>Akcja</th>
+        </tr>
+
+
+    </thead>
+    <tbody>
+        @foreach (var kurier in Model.listKurierzy)
+        {
+        <tr>
+            <td>@kurier.ID_kuriera</td>
+            <td>@kurier.Imię</td>
+            <td>@kurier.Nazwisko</td>
+            <td>@kurier.Telefon</td>
+            <td>@kurier.E_mail</td>
+            <td >@kurier.Liczba_zleceń</td>
+            <td >@kurier.wszystkie_zlecenia</td>
+            <td>
+                <p style="white-space: nowrap;">
+                    <a class="btn btn-primary btn-sm" href='/Delivery/Edit?ID_kuriera=@kurier.ID_kuriera'>Edytuj</a>
+                    <a class="btn btn-primary btn-sm" href='/Delivery/View_order?ID_kuriera=@kurier.ID_kuriera' style="background-color:orange">Aktualne_zlecenia</a>
+                    <a class="btn btn-primary btn-sm" href='/Delivery/View_order_all?ID_kuriera=@kurier.ID_kuriera' style="background-color:green">Wszystkie_zlecenia</a>
+                    <a class="btn btn-primary btn-sm" href='/Delivery/Delete?ID_kuriera=@kurier.ID_kuriera' style="background-color:red;">Usuń</a>
+                </p>
+
+            </td>
+        </tr>
+        }
+    </tbody>
+</table> 

@@ -1,0 +1,50 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.PrzesyłkiModel
+@{
+}
+<h2>Lista przesyłek</h2>
+<br />
+<a class="btn-primary btn-sm" href='/Przesyłki/Create'>Dodaj Kuriera</a>
+<p>&nbsp;</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID_Przesyłki</th>
+            <th>ID_Klienta</th>
+            <th>Data_nadania</th>
+            <th>Data_dostarczenia</th>
+            <th>Status</th>
+            <th>Waga</th>
+            <th>Wymiary</th>
+            <th>Adres_odbiorcy</th>
+            <th>Kod_pocztowy_odbiorcy</th>
+            <th>Miasto_odbiorcy</th>
+            <th>Cena</th>
+            <th>Akcja</th>
+        </tr>
+
+
+    </thead>
+    <tbody>
+        @foreach (var paczka in Model.listPrzesyłek)
+        {
+        <tr>
+            <td>@paczka.ID_przesyłki</td>
+            <td>@paczka.ID_klienta</td>
+            <td>@paczka.Data_nadania</td>
+            <td>@paczka.Data_dostarczenia</td>
+            <td>@paczka.Status</td>
+            <td>@paczka.Waga</td>
+            <td>@paczka.Wymiary</td>
+            <td>@paczka.Adres_odbiorcy</td>
+            <td>@paczka.Kod_pocztowy_odbiorcy</td>
+            <td>@paczka.Miasto_odbiorcy</td>
+            <td>@paczka.Cena</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href='/Przesyłki/Edit?id=@paczka.ID_przesyłki'>Edytuj</a>
+                <a class="btn btn-primary btn-sm" href='/Przesyłki/Delete?id=@paczka.ID_przesyłki' style="background-color:red;">Usuń</a>
+           </td>
+        </tr>
+        }
+    </tbody>
+</table> 

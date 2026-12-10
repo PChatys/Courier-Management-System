@@ -1,0 +1,80 @@
+﻿
+
+@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.PrzesyłkiModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+
+
+<h1>Lista przesyłek</h1>
+<br />
+<a class="btn btn-primary btn-sm" href='/Box/Create'>Dodaj Przesyłke</a>
+<p>&nbsp;</p>
+
+
+<form method="get">
+    <div class="input-group" style="width: 30%;">
+        <input type="text" class="form-control " name="search" placeholder="Wyszukaj">
+        <div class="input-group-append">
+            <button type="submit" class="btn btn-primary">Szukaj</button>
+        </div>
+    </div>
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Przesyłki</th>
+            <th>ID_nadawcy</th>
+            <th>ID_Klienta</th>
+            <th>Data_nadania</th>
+            <th>Data_dostarczenia</th>
+            <th>Status</th>
+            <th>Waga</th>
+            <th>Wymiary</th>
+            <th>Adres_odbiorcy</th>
+            <th>Kod_pocztowy</th>
+            <th>Miasto_odbiorcy</th>
+            <th>Cena</th>
+            <th>Akcja</th>
+        </tr>
+
+
+    </thead>
+    <tbody>
+        @foreach (var paczka in Model.listPrzesyłek)
+        {
+        <tr>
+            <td>@paczka.ID_przesyłki</td>
+            <td>@paczka.ID_nadawcy</td>
+            <td>@paczka.ID_klienta</td>
+            <td>@paczka.Data_nadania</td>
+            <td>@paczka.Data_dostarczenia</td>
+            <td >@paczka.Status</td>
+            <td>@paczka.Waga</td>
+            <td>@paczka.Wymiary</td>
+            <td >@paczka.Adres_odbiorcy</td>
+            <td>@paczka.Kod_pocztowy_odbiorcy</td>
+            <td >@paczka.Miasto_odbiorcy</td>
+            <td >@paczka.Cena</td>
+            <td>
+                <p style="white-space: nowrap;">
+                    <a class="btn btn-primary btn-sm" href='/Box/Edit?ID_przesyłki=@paczka.ID_przesyłki'>Edytuj</a>
+                    <a class="btn btn-primary btn-sm" href='/Box/Delete?ID_przesyłki=@paczka.ID_przesyłki' style="background-color:red;">Usuń</a>
+                    <a class="btn btn-primary btn-sm" href='/Box/Dostawa?ID_przesyłki=@paczka.ID_przesyłki' style="background-color:orange;">Dostawa</a>
+                    <a class="btn btn-primary btn-sm" href='/Box/Doreczenie?ID_przesyłki=@paczka.ID_przesyłki' style="background-color:black;">Doręczenie</a>
+                    <a class="btn btn-primary btn-sm" href='/Box/Dostarczono?ID_przesyłki=@paczka.ID_przesyłki' style="background-color:green;">Dostarczono</a>
+</td>
+        </tr>
+        }
+    </tbody>
+</table> 

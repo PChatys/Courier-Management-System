@@ -1,0 +1,94 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Orders.ZleceniaModel
+@{
+}
+
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+   
+<h1>Lista zleceń</h1>
+<br />
+<a class="btn-primary btn-sm" href='/Orders/Create'>Dodaj Zlecenie</a>
+<br />
+<p>&nbsp;</p>
+<form method="get">
+    <div class="row mb-3">
+        <div class="col-sm-6">
+
+            <div class="input-group">
+                <input type="text" class="form-control" name="search" placeholder="Wyszukaj">
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-primary">Szukaj</button>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-sm-6">
+
+            <div class="input-group">
+                <select class="form-control" name="sortuj" id="sortuj">
+                    <option value="">Sortuj</option>
+                    <option value="AlfabetycznieMiasta">Alfabetycznie Miasta</option>
+                    <option value="AlfabetycznieStatus">Alfabetycznie Status</option>
+                    <option value="AlfabetycznieKurierzy">Alfabetycznie Kurierzy</option>
+                    <option value="RosnącoIDPrzesyłki">Rosnąco ID_przesyłki</option>
+                    <option value="MalejącoIDPrzesyłki">Malejąco ID_przesyłki</option>
+                </select>
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-primary">Sortuj</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Zlecenia</th>
+            <th>ID_Przesyłki</th>
+            <th>Data_nadania</th>
+            <th>Data_dostarczenia</th>
+            <th>Status</th>
+            <th>Adres_odbiorcy</th>
+            <th>Kod_pocztowy_odbiorcy</th>
+            <th>Miasto_odbiorcy</th>
+            <th>Imię_Kuriera</th>
+            <th>Nazwisko_Kuriera</th>
+            <th>Telefon_Kuriera</th>
+            <th>Akcja</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var zlecenie in Model.listzlecenie)
+        {
+            <tr>
+                <td >@zlecenie.ID_zlecenia</td>
+                <td >@zlecenie.ID_przesyłki</td>
+                <td >@zlecenie.Data_nadania</td>
+                <td >@zlecenie.Data_dostarczenia</td>
+                <td >@zlecenie.Status</td>
+                <td >@zlecenie.Adres_odbiorcy</td>
+                <td >@zlecenie.Kod_pocztowy_odbiorcy</td>
+                <td >@zlecenie.Miasto_odbiorcy</td>
+                <td >@zlecenie.Imie_kuriera</td>
+                <td >@zlecenie.Nazwisko_kuriera</td>
+                <td >@zlecenie.Telefon_kuriera</td>
+                <td>
+                    <p style="white-space: nowrap;">
+                        <a class="btn btn-primary btn-sm" href='/Orders/Edit?ID_zlecenia=@zlecenie.ID_zlecenia'>Edytuj</a>
+                        <a class="btn btn-primary btn-sm" href='/Orders/Cofnij?ID_zlecenia=@zlecenie.ID_zlecenia' style="background-color:yellowgreen;">Cofnij</a>
+                        <a class="btn btn-primary btn-sm" href='/Orders/Delete?ID_zlecenia=@zlecenie.ID_zlecenia' style="background-color:red;">Usuń</a>
+                    </p>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

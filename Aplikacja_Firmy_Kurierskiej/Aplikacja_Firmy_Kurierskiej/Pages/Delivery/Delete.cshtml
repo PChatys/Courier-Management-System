@@ -1,0 +1,30 @@
+﻿@page
+
+@using System.Data.SqlClient;
+
+
+@{
+
+
+    try
+    {
+        string ID_kuriera = Request.Query["ID_kuriera"];
+        string connectionString = "Data Source=STUDENTPATRYK;Initial Catalog=FIRMA_KURIERSKA_DPD_DHL;Integrated Security=True";
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            connection.Open();
+            string SQL = "DELETE FROM Kurierzy WHERE ID_kuriera = @ID_kuriera";
+            using (SqlCommand command = new SqlCommand(SQL, connection))
+            {
+                command.Parameters.AddWithValue("@ID_kuriera", ID_kuriera);
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+
+    }
+
+    Response.Redirect("/Delivery/Kurierzy");
+}

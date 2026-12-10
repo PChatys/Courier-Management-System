@@ -1,0 +1,56 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Delivery.View_order_allModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+<h1>Lista Paczek Klienta</h1>
+<br />
+<a class="btn btn-primary btn-sm" href='/Delivery/Kurierzy'>Powrót</a>
+<p>&nbsp;</p>
+
+<form method="post">
+    <input type="hidden" name="ID_kuriera" value="@Model.kurierinfo.ID_kuriera" />
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Przesyłki</th>
+            <th>Imię odbiorcy</th>
+            <th>Nazwisko_odbiorcy</th>
+            <th>Status</th>
+            <th>Adres</th>
+            <th>Kod_pocztowy</th>
+            <th>Miasto</th>
+            <th>Waga</th>
+            <th>Wymiary</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var paczka in Model.PaczkaInfoList)
+        {
+        <tr>
+            <td >@paczka.ID_przesyłki</td>
+            <td >@paczka.Imię_odbiorcy</td>
+            <td >@paczka.Nazwisko_odbiorcy</td>
+            <td >@paczka.Status</td>
+            <td >@paczka.Adres_odbiorcy</td>
+            <td >@paczka.Kod_pocztowy_odbiorcy</td>
+            <td >@paczka.Miasto_odbiorcy</td>
+            <td >@paczka.Waga</td>
+            <td >@paczka.Wymiary</td>
+        </tr>
+        }
+    </tbody>
+
+
+
+</table>

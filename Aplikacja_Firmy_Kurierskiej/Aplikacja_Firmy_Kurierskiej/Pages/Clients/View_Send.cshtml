@@ -1,0 +1,59 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Clients.View_SendModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+    th, td {
+        text-align: center;
+        white-space: nowrap;
+    }
+</style>
+<h1>Lista Paczek Klienta</h1>
+<br />
+<a class="btn btn-primary btn-sm" href='/Clients/Klienci'>Powrót</a>
+<p>&nbsp;</p>
+
+<form method="post">
+    <input type="hidden" name="ID_klienta" value="@Model.klientinfo.ID_klienta" />
+</form>
+
+<table class="table wv-100">
+    <thead>
+        <tr>
+            <th>ID_Przesyłki</th>
+            <th>Data_nadania</th>
+            <th>Data_dostarczenia</th>
+            <th>Status</th>
+            <th>Waga</th>
+            <th>Wymiary</th>
+            <th>Adres</th>
+            <th>Kod_pocztowy</th>
+            <th>Miasto</th>
+            <th>Cena</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var paczkainfo in Model.przesyłkainfo)
+        {
+            <tr>
+                <td >@paczkainfo.ID_przesyłki</td>
+                <td >@paczkainfo.Data_nadania</td>
+                <td >@paczkainfo.Data_dostarczenia</td>
+                <td >@paczkainfo.Status</td>
+                <td >@paczkainfo.Waga</td>
+                <td >@paczkainfo.Wymiary</td>
+                <td >@paczkainfo.Adres_odbiorcy</td>
+                <td >@paczkainfo.Kod_pocztowy_odbiorcy</td>
+                <td >@paczkainfo.Miasto_odbiorcy</td>
+                <td >@paczkainfo.Cena</td>
+            </tr>
+        }
+    </tbody>
+
+
+
+</table>

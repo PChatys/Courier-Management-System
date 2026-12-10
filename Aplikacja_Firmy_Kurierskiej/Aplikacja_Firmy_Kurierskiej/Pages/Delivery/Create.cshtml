@@ -1,0 +1,77 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Delivery.CreateModel
+@{
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+</style>
+<h1>Nowy Kurier</h1>
+<br />
+
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>@Model.errorMessage</strong>
+        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="X"></button>-->
+    </div>
+}
+<form method="post">
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Imię</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Imie" value="@Model.kurierinfo.Imię" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nazwisko</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Nazwisko" value="@Model.kurierinfo.Nazwisko" />
+        </div>
+    </div>
+
+
+   
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Telefon</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Telefon" value="@Model.kurierinfo.Telefon" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Email" value="@Model.kurierinfo.E_mail" />
+        </div>
+    </div>
+
+
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class="row mb-3">
+            <div class="col-sm-9">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>@Model.successMessage</strong>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>-->
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    <div class="row mb-3"
+         <br/>
+         <div class="offset-sm-3 col-sm-1 d-grid">
+             <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+        <div class="col-sm-1 d-grid">
+            <a class="btn btn-outline-primary" href="/Delivery/Kurierzy" role="button">Anuluj</a>
+        </div>
+    </div>
+</form>

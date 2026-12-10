@@ -1,0 +1,123 @@
+﻿@page
+@model Aplikacja_Firmy_Kurierskiej.Pages.Box.CreateModel
+@using Aplikacja_Firmy_Kurierskiej.Pages
+@{
+   
+}
+<style>
+    div.container {
+        margin: 0 10% 0 10%;
+    }
+</style>
+
+<h1>Nowa Paczka</h1>
+<br />
+
+
+@if (Model.errorMessage.Length > 0)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>@Model.errorMessage</strong>
+        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="X"></button>-->
+    </div>
+}
+<form method="post">
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nadawca</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="ID_nadawcy">
+                <option value="">Wybierz nadawce</option>
+                @foreach (var klient in Model.listKlienci)
+                {
+                    <option value="@klient.ID_klienta">@klient.Imię  @klient.Nazwisko [@klient.Adres @klient.Miasto @klient.Kod_pocztowy] tel: @klient.Telefon</option>
+                }
+            </select>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Odbiorca</label>
+        <div class="col-sm-6">
+            <select class="form-control" name="ID_klienta">
+                <option value="">Wybierz klienta</option>
+                @foreach (var klient in Model.listKlienci)
+                {
+                    <option value="@klient.ID_klienta">@klient.Imię  @klient.Nazwisko [@klient.Adres @klient.Miasto @klient.Kod_pocztowy] tel: @klient.Telefon</option>
+                }
+            </select>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Adres odbiorcy</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Adres_odbiorcy" value="@Model.przesyłkainfo.Adres_odbiorcy" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Kod pocztowy odbiorcy</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Kod_pocztowy_odbiorcy" value="@Model.przesyłkainfo.Kod_pocztowy_odbiorcy" />
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Miasto odbiorcy</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Miasto_odbiorcy" value="@Model.przesyłkainfo.Miasto_odbiorcy" />
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Waga</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Waga" value="@Model.przesyłkainfo.Waga" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Wymiary</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Wymiary" value="@Model.przesyłkainfo.Wymiary" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Cena</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="Cena" value="@Model.przesyłkainfo.Cena" />
+        </div>
+    </div>
+
+
+
+
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class="row mb-3">
+            <div class="col-sm-9">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>@Model.successMessage</strong>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>-->
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    <div class="row mb-3"
+         <br/>
+         <div class="offset-sm-3 col-sm-1 d-grid">
+             <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+        <div class="col-sm-1 d-grid">
+            <a class="btn btn-outline-primary" href="/Box/Przesyłki" role="button">Anuluj</a>
+        </div>
+    </div>
+</form>
